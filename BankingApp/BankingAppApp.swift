@@ -36,7 +36,10 @@ struct BankingApp: App {
         // or keep "TEST_ONLY" for a simulated payment environment.
         //let PaymentClientInstance = PaymentClient(baseUrl: "TEST_ONLY")
         //_ = PaymentClient.getInstance(baseUrl: "TEST_ONLY")
-        let myPC = PaymentClient.shared
+        //let myPC = PaymentClient.shared
+        //let myPC = PaymentLibrary.PaymentClient.shared
+        _ = PaymentClient.getInstance(baseUrl: "TEST_ONLY")
+        let pc = PaymentClient.shared
     }
     
     var body: some Scene {
