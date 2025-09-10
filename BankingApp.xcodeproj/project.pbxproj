@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		09D55E082E71B3EF0086F181 /* SimpleMath.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 09D55E052E71B28A0086F181 /* SimpleMath.xcframework */; };
+		09D55E092E71B3EF0086F181 /* SimpleMath.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 09D55E052E71B28A0086F181 /* SimpleMath.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		09D55E0A2E71B7420086F181 /* PaymentLibrary.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 09D55DDB2E70D3C90086F181 /* PaymentLibrary.xcframework */; };
+		09D55E0B2E71B7420086F181 /* PaymentLibrary.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 09D55DDB2E70D3C90086F181 /* PaymentLibrary.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		09D55D662E70B43C0086F181 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -23,10 +30,27 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		09D55DAA2E70C2FA0086F181 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				09D55E0B2E71B7420086F181 /* PaymentLibrary.xcframework in Embed Frameworks */,
+				09D55E092E71B3EF0086F181 /* SimpleMath.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		09D55D582E70B43A0086F181 /* BankingApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BankingApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		09D55D652E70B43C0086F181 /* BankingAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BankingAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		09D55D6F2E70B43C0086F181 /* BankingAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BankingAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		09D55DDB2E70D3C90086F181 /* PaymentLibrary.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = PaymentLibrary.xcframework; path = ../output/PaymentLibrary.xcframework; sourceTree = "<group>"; };
+		09D55E052E71B28A0086F181 /* SimpleMath.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = SimpleMath.xcframework; path = ../output/SimpleMath.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +76,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				09D55E0A2E71B7420086F181 /* PaymentLibrary.xcframework in Frameworks */,
+				09D55E082E71B3EF0086F181 /* SimpleMath.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +104,7 @@
 				09D55D5A2E70B43A0086F181 /* BankingApp */,
 				09D55D682E70B43C0086F181 /* BankingAppTests */,
 				09D55D722E70B43C0086F181 /* BankingAppUITests */,
+				09D55DA62E70C2F90086F181 /* Frameworks */,
 				09D55D592E70B43A0086F181 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -92,6 +119,15 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		09D55DA62E70C2F90086F181 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				09D55E052E71B28A0086F181 /* SimpleMath.xcframework */,
+				09D55DDB2E70D3C90086F181 /* PaymentLibrary.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -102,6 +138,7 @@
 				09D55D542E70B43A0086F181 /* Sources */,
 				09D55D552E70B43A0086F181 /* Frameworks */,
 				09D55D562E70B43A0086F181 /* Resources */,
+				09D55DAA2E70C2FA0086F181 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -396,6 +433,16 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/**",
+					"$(PROJECT_DIR)",
+				);
+				"FRAMEWORK_SEARCH_PATHS[arch=*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/**",
+					"/Users/igor.simoes/iOSProjects/BankingApp/PaymentLibrary.framework/**",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -405,6 +452,10 @@
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/PaymentLibrary.framework",
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dynatracese.BankingApp;
@@ -423,6 +474,16 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/**",
+					"$(PROJECT_DIR)",
+				);
+				"FRAMEWORK_SEARCH_PATHS[arch=*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/**",
+					"/Users/igor.simoes/iOSProjects/BankingApp/PaymentLibrary.framework/**",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -432,6 +493,10 @@
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/PaymentLibrary.framework",
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.dynatracese.BankingApp;
